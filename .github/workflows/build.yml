@@ -140,13 +140,6 @@ jobs:
         uses: docker/build-push-action@v7
         with:
           context: ./${{ matrix.component }}
-          # The frontend Dockerfile serves the repo-root CLI at /cli/mdnest via
-          # COPY --from=cli, which resolves `cli` as a named build context. It
-          # must point at the repo root, where upstream ships the checked-in
-          # `mdnest` CLI file — without it buildx falls back to treating `cli`
-          # as an image (docker.io/library/cli) and the build fails. Only the
-          # frontend uses it; harmless to pass for backend. Matches upstream's
-          # own release.yml.
           build-contexts: |
             cli=.
           platforms: linux/amd64
